@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Filter, Layers, RotateCcw, Sparkles } from "lucide-react";
 import { getCurrentCurator } from "@/lib/auth";
 import { getSidebarData, listPosts } from "@/lib/queries";
@@ -131,7 +131,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       </section>
 
       {/* Main Classic 2-Column Editorial Layout */}
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-7 sm:px-6">
+      <main data-test-vercel-auto="true" className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-7 sm:px-6">
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left Main Content Column (~68%) */}
           <div className="space-y-6 lg:col-span-8">
@@ -272,3 +272,4 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     </div>
   );
 }
+
