@@ -1,0 +1,11 @@
+﻿User-agent: *
+Allow: /
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Sitemap location
+Sitemap: https://eng4thai.vercel.app/sitemap.xml
