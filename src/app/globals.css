@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sarabun), "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ibm-thai), "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #FBF9F4;
+  --color-navy: #1B3B6F;
+  --color-terracotta: #C85A26;
+  --color-emerald-lib: #2A6B52;
+  --color-ochre: #8C5E2A;
+  --color-ink: #1F242D;
+  --color-border-warm: #E6DFD3;
+}
+
+body {
+  font-family: var(--font-sarabun), "Sarabun", system-ui, sans-serif;
+  background-color: #FBF9F4;
+  color: #1F242D;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-ibm-thai), "IBM Plex Sans Thai", var(--font-sarabun), sans-serif;
+}
+
+/* Subtle classic academic reading scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0C5B4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B0A28D;
+}
