@@ -12,19 +12,32 @@ import { count, eq } from "drizzle-orm";
 
 let seedPromise: Promise<void> | null = null;
 
+const DEFAULT_ADMIN_USERNAME = "admin";
+const DEFAULT_ADMIN_PASSWORD = "eng4thai2026";
+
 async function runSeedInternal(): Promise<void> {
-  // 1. Ensure default admin user exists
+  // 1. Ensure default admin user exists.
+  // Set ADMIN_USERNAME / ADMIN_PASSWORD in the environment to avoid the public default.
+  const adminUsername = process.env.ADMIN_USERNAME?.trim() || DEFAULT_ADMIN_USERNAME;
+  const adminPassword = process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
+
   const existingAdmin = await db
     .select({ id: adminUsers.id })
     .from(adminUsers)
-    .where(eq(adminUsers.username, "admin"))
+    .where(eq(adminUsers.username, adminUsername))
     .limit(1);
 
   if (existingAdmin.length === 0) {
+    if (adminPassword === DEFAULT_ADMIN_PASSWORD) {
+      console.warn(
+        "[seed] Using the default admin password. Set ADMIN_PASSWORD before going live.",
+      );
+    }
+
     await db.insert(adminUsers).values({
-      username: "admin",
+      username: adminUsername,
       displayName: "ครูพี่ต้น (บรรณาธิการ Eng4Thai)",
-      passwordHash: hashPassword("eng4thai2026"),
+      passwordHash: hashPassword(adminPassword),
       role: "curator",
     });
   }

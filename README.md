@@ -12,21 +12,24 @@
 - API routes: `/api/posts`, `/api/posts/[id]`, `/api/posts/[id]/comments`, `/api/posts/[id]/engage`, `/api/expressions`, `/api/categories`, `/api/auth/*`, `/api/health`
 - ฐานข้อมูลจะสร้างข้อมูลตัวอย่างให้อัตโนมัติเมื่อว่าง (6 หมวดหมู่, 8 บทความ, 18 ลิงก์สื่อ, 5 สำนวน)
 
-## บัญชีผู้ดูแลเริ่มต้น
+## บัญชีผู้ดูแล
 
-```
-username: admin
-password: eng4thai2026
-```
+ตอน seed ครั้งแรก ระบบจะสร้างบัญชีผู้ดูแลจาก environment variable:
 
-> ควรเปลี่ยนรหัสผ่านก่อนใช้งานจริง (แก้ที่ `src/db/seed.ts` หรืออัปเดตตาราง `admin_users`)
+| ตัวแปร | ค่าเริ่มต้นถ้าไม่ตั้ง |
+| --- | --- |
+| `ADMIN_USERNAME` | `admin` |
+| `ADMIN_PASSWORD` | `eng4thai2026` |
+
+> **สำคัญ:** ตั้ง `ADMIN_PASSWORD` ใน Vercel ก่อนเปิดเว็บครั้งแรก ไม่งั้นจะได้รหัสสาธารณะ
+> ถ้า seed ไปแล้วและอยากเปลี่ยนรหัส ให้แก้ที่ตาราง `admin_users` (รหัสถูกเก็บเป็น scrypt hash)
 
 ## รันในเครื่อง
 
 ```bash
 npm install                       # ติดตั้ง dependencies
-# ตั้งค่า DATABASE_URL ใน .env.local ให้ชี้ไปที่ PostgreSQL ของคุณ
-npx drizzle-kit push              # สร้างตารางตาม schema
+copy .env.example .env.local      # แล้วแก้ DATABASE_URL ให้ชี้ไปที่ PostgreSQL ของคุณ
+npm run db:push                   # สร้างตารางตาม schema (อ่าน DATABASE_URL จาก .env.local)
 npm run dev                       # http://localhost:3000
 ```
 
@@ -45,15 +48,24 @@ npm start
 
 ## Deploy (Vercel + Neon)
 
-1. สร้างฐานข้อมูลฟรีที่ [Neon](https://neon.tech) → คัดลอก connection string (`postgresql://...?sslmode=require`)
-2. นำเข้า repo นี้ใน Vercel แล้วตั้ง Environment Variable `DATABASE_URL`
-3. สร้างตาราง (ทำครั้งเดียว จากเครื่องตัวเอง ชี้ไปที่ Neon):
+1. สร้างฐานข้อมูลฟรีที่ [Neon](https://neon.tech) → คัดลอก **pooled** connection string
+   (`postgresql://...@ep-xxx-pooler.region.aws.neon.tech/dbname?sslmode=require`)
+2. สร้างตาราง (ทำครั้งเดียว จากเครื่องตัวเอง ชี้ไปที่ Neon):
+   - เปิด `.env.local` แล้วเปลี่ยน `DATABASE_URL` เป็น connection string ของ Neon (ไม่ต้องพิมพ์ใน command line)
+   - รัน:
 
    ```bash
-   npx drizzle-kit push --url "$DATABASE_URL"
+   npm run db:push
    ```
 
+3. นำเข้า repo นี้ใน Vercel แล้วตั้ง Environment Variables
+   - `DATABASE_URL` = connection string ของ Neon
+   - `ADMIN_USERNAME` = ชื่อผู้ดูแลที่ต้องการ
+   - `ADMIN_PASSWORD` = รหัสผ่านที่ต้องการ (ตั้งก่อน deploy ครั้งแรก)
 4. Deploy — ข้อมูลตัวอย่างจะถูก seed อัตโนมัติเมื่อเปิดหน้าเว็บครั้งแรก
+
+> Vercel เป็น serverless: ทุก instance สร้าง connection pool ของตัวเอง จึงควรใช้
+> connection string แบบ pooled ของ Neon เพื่อไม่ให้ชนเพดาน connection
 
 ## โครงสร้างโปรเจกต์
 
