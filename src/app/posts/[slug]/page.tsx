@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import {
   ArrowLeft,
   Calendar,
@@ -23,6 +25,58 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const SITE_URL = "https://eng4thai.vercel.app";
+const getCachedPostDetail = cache((slug: string, allowDraft: boolean) =>
+  getPostDetailBySlug(slug, allowDraft)
+);
+
+function toMetaDescription(excerpt: string): string {
+  const clean = excerpt.replace(/\s+/g, " ").trim();
+  if (clean.length <= 160) return clean;
+  return clean.slice(0, 160).trimEnd() + "…";
+}
+
+function absoluteImage(path: string | null): string {
+  if (!path) return `${SITE_URL}/images/cover-listening.jpg`;
+  return path.startsWith("http") ? path : `${SITE_URL}${path}`;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const detail = await getCachedPostDetail(slug, false);
+  if (!detail) {
+    return { title: "ไม่พบบทความ", robots: { index: false } };
+  }
+  const { post } = detail;
+  const description = toMetaDescription(post.excerpt);
+  const image = absoluteImage(post.coverImage);
+  return {
+    title: { absolute: post.title },
+    description,
+    alternates: { canonical: `/posts/${post.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/posts/${post.slug}`,
+      siteName: "Eng4Thai",
+      title: post.title,
+      description,
+      publishedTime: post.publishedAt,
+      authors: [post.authorName],
+      images: [{ url: image, width: 1024, height: 576, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
+      images: [image],
+    },
+  };
+}
+
 export default async function PostDetailPage({
   params,
 }: {
@@ -32,7 +86,7 @@ export default async function PostDetailPage({
   const curator = await getCurrentCurator();
 
   const [detail, sidebar] = await Promise.all([
-    getPostDetailBySlug(slug, Boolean(curator)),
+    getCachedPostDetail(slug, Boolean(curator)),
     getSidebarData(),
   ]);
 
@@ -43,8 +97,29 @@ export default async function PostDetailPage({
   const { post, resources, comments, relatedPosts } = detail;
   const levelMeta = getLevelMeta(post.level);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: toMetaDescription(post.excerpt),
+    image: absoluteImage(post.coverImage),
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: { "@type": "Person", name: post.authorName },
+    publisher: {
+      "@type": "Organization",
+      name: "Eng4Thai",
+      url: SITE_URL,
+    },
+    mainEntityOfPage: `${SITE_URL}/posts/${post.slug}`,
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteHeader curatorName={curator?.displayName} />
 
       <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 sm:px-6">

@@ -18,7 +18,11 @@ const ibmPlexThai = IBM_Plex_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "Eng4Thai — คลังสื่อการสอนและเรียนภาษาอังกฤษด้วยตัวเอง",
+  metadataBase: new URL("https://eng4thai.vercel.app"),
+  title: {
+    default: "Eng4Thai — คลังสื่อการสอนและเรียนภาษาอังกฤษด้วยตัวเอง",
+    template: "%s | Eng4Thai",
+  },
   description:
     "เว็บไซต์รวบรวมและแนะนำสื่อการสอนภาษาอังกฤษฟรี ใบงาน PDF ไฟล์เสียง MP3 นิทานแบ่งระดับ และเทคนิคฝึกภาษาด้วยตัวเองสไตล์ e4thai",
   verification: {
