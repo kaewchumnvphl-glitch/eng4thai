@@ -25,5 +25,11 @@ Thumbs.db
 npm-debug.log*
 yarn-error.log*
 
+# temporary cover-generation artifacts
+scripts/_cover-state.json
+scripts/_cover-run.log
+scripts/_covers-data.json
+scripts/_posts.json
+
 .vercel
 .env*
