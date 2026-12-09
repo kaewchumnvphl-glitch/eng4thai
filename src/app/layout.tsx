@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "เว็บไซต์รวบรวมและแนะนำสื่อการสอนภาษาอังกฤษฟรี ใบงาน PDF ไฟล์เสียง MP3 นิทานแบ่งระดับ และเทคนิคฝึกภาษาด้วยตัวเองสไตล์ e4thai",
   verification: {
-    google: "YOUR_VERIFICATION_CODE_HERE",
+    google: "qA17-1VnNK1Xs4ePayHfm1ZhjNXCyALKof-CYJmhc6c",
   },
 };
 
