@@ -24,3 +24,6 @@ next-env.d.ts
 Thumbs.db
 npm-debug.log*
 yarn-error.log*
+
+.vercel
+.env*
