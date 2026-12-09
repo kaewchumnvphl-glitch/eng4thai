@@ -39,7 +39,26 @@ async function seedNewPosts() {
   }
   console.log("Category map:", categoryMap);
 
-  const newPosts = [
+  type SeedPostItem = {
+    postNumber: number;
+    slug: string;
+    title: string;
+    excerpt: string;
+    content: string;
+    coverImage: string;
+    categorySlug: string;
+    level: string;
+    tags: string[];
+    authorName: string;
+    isPinned: boolean;
+    viewsCount: number;
+    likesCount: number;
+    publishedAt: Date;
+    resources: Array<{ title: string; url: string; resourceType: string; fileNote: string; clickCount: number }>;
+    comments: Array<{ authorName: string; roleLabel: string; content: string }>;
+  };
+
+  const newPosts: SeedPostItem[] = [
     {
       postNumber: 117,
       slug: "post-youtube-channels-listening",
