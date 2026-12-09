@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: "Eng4Thai — คลังสื่อการสอนและเรียนภาษาอังกฤษด้วยตัวเอง",
   description:
     "เว็บไซต์รวบรวมและแนะนำสื่อการสอนภาษาอังกฤษฟรี ใบงาน PDF ไฟล์เสียง MP3 นิทานแบ่งระดับ และเทคนิคฝึกภาษาด้วยตัวเองสไตล์ e4thai",
+  verification: {
+    google: "YOUR_VERIFICATION_CODE_HERE",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
